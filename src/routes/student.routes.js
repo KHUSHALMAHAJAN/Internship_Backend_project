@@ -32,6 +32,11 @@ router.put('/upadate-student-all-info/:id',
     studentController.updateallinformation
 )
 
+router.delete('/delete-student/:id',
+    Checktoenadmin.middlewarechecktoenadmin,
+    studentController.deleteStudent
+)
+
 
 
 module.exports = router

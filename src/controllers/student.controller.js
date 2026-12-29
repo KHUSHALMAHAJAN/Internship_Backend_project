@@ -133,4 +133,20 @@ async function updateallinformation(req,res){
 }
 }
 
-module.exports = { createStudent,displayStudent,updateStudent,updateallinformation };
+async function deleteStudent(req,res){
+    id = req.params.id
+    const student = await studentModel.findOneAndDelete({
+        rollNo : id
+    })
+    if(!student){
+        res.status(409).json({
+            message:"student roll no not found"
+        })
+    }
+    res.status(200).json({
+        message : "delete a student",
+        student
+    })
+}
+
+module.exports = { createStudent,displayStudent,updateStudent,updateallinformation,deleteStudent };
